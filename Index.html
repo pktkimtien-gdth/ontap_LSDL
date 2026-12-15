@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Lịch Sử & Địa Lí Lớp 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+            min-height: 100vh;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng hoạt ảnh mượt mà */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Nút bấm phong cách 3D Game */
+        .btn-game {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-game:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* Thẻ kéo thả */
+        .draggable-chip {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .draggable-chip:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        .drop-zone {
+            min-width: 110px;
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px dashed #d97706;
+            background-color: #fef3c7;
+            border-radius: 8px;
+            padding: 2px 10px;
+            margin: 0 4px;
+            vertical-align: middle;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .drop-zone.drag-over {
+            background-color: #fde68a;
+            transform: scale(1.05);
+            border-color: #b45309;
+        }
+
+        /* Mảnh ghép bí ẩn */
+        .puzzle-tile {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .puzzle-tile.revealed {
+            opacity: 0;
+            transform: scale(0.5) rotateY(90deg);
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng xoay nhẹ cho Trống Đồng Đông Sơn */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 45s linear infinite;
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef3c7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between relative">
+
+    <!-- Họa tiết Trống Đồng Đông Sơn chìm làm nền tạo không khí lịch sử hào hùng -->
+    <div class="fixed inset-0 pointer-events-none flex items-center justify-center overflow-hidden opacity-[0.07] z-0">
+        <svg viewBox="0 0 200 200" class="w-[650px] h-[650px] sm:w-[850px] sm:h-[850px] text-amber-900 animate-spin-slow">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4" />
+            <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="100" cy="100" r="24" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- Mặt trời 12 cánh ở tâm trống đồng -->
+            <polygon points="100,6 105,24 118,10 115,28 134,19 124,35 145,33 130,46 151,51 132,58 150,70 130,70 142,88 123,81 128,101 113,88 111,109 100,92 89,109 87,88 72,101 77,81 58,88 70,70 50,70 68,58 49,51 70,46 55,33 76,35 66,19 85,28 82,10 95,24" transform="translate(38, 38) scale(0.62)" fill="currentColor" />
+            <!-- Chim Lạc bay quanh mặt trống -->
+            <g fill="currentColor">
+                <path d="M100,14 L108,20 L100,18 L92,20 Z" />
+                <path d="M100,186 L108,180 L100,182 L92,180 Z" />
+                <path d="M14,100 L20,92 L18,100 L20,108 Z" />
+                <path d="M186,100 L180,92 L182,100 L180,108 Z" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Thanh điều hướng trên cùng -->
+    <header class="bg-gradient-to-r from-red-800 via-red-700 to-amber-600 text-white shadow-lg sticky top-0 z-40 border-b-2 border-yellow-400/50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <!-- Biểu tượng Trống Đồng & Sao Vàng -->
+                <div class="w-11 h-11 bg-gradient-to-br from-yellow-300 to-amber-500 rounded-full flex items-center justify-center text-red-800 shadow-inner border-2 border-white relative">
+                    <svg viewBox="0 0 100 100" class="w-8 h-8 text-red-800">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4" />
+                        <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+                        <polygon points="50,15 58,38 82,38 63,52 70,76 50,61 30,76 37,52 18,38 42,38" fill="currentColor" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl leading-tight tracking-wide flex items-center gap-1.5">
+                        HÀNH TRÌNH SỬ VIỆT <span class="text-yellow-300 text-sm hidden sm:inline">• Tinh Thần Việt</span>
+                    </h1>
+                    <p class="text-xs text-yellow-200 font-semibold">Ôn tập Lịch sử & Địa lí - Lớp 5</p>
+                </div>
+            </div>
+
+            <!-- Thông tin người chơi khi đang thi đấu -->
+            <div id="hud-bar" class="hidden flex items-center gap-3 sm:gap-5 bg-black/20 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/20">
+                <div class="flex items-center gap-1.5 text-sm sm:text-base font-bold">
+                    <i class="fa-solid fa-user-graduate text-yellow-300"></i>
+                    <span id="hud-name" class="truncate max-w-[100px] sm:max-w-[150px]">Học sinh</span>
+                    <span id="hud-class" class="text-xs bg-white/20 px-2 py-0.5 rounded-full">5A</span>
+                </div>
+                <div class="h-4 w-[1px] bg-white/30"></div>
+                <div class="flex items-center gap-1.5 text-yellow-300 font-extrabold text-sm sm:text-base">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span id="hud-score">0</span>
+                </div>
+                <div class="h-4 w-[1px] bg-white/30"></div>
+                <div class="flex items-center gap-1.5 text-emerald-300 font-extrabold text-sm sm:text-base">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span id="hud-timer">00:00</span>
+                </div>
+            </div>
+
+            <!-- Nút bật/tắt âm thanh -->
+            <button id="btn-sound" onclick="toggleSound()" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition text-white" title="Bật/Tắt âm thanh">
+                <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow flex items-center justify-center p-4 relative z-10">
+        <div class="w-full max-w-4xl">
+
+            <!-- MÀN HÌNH 1: ĐĂNG NHẬP & CHỌN CHẾ ĐỘ -->
+            <div id="screen-start" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-10 border-4 border-amber-400 animate-pop">
+                <div class="text-center mb-6">
+                    <!-- Huy hiệu Trống đồng - Bông lúa - Ngôi sao Tinh thần Việt -->
+                    <div class="inline-flex items-center justify-center p-3 bg-gradient-to-b from-red-50 to-amber-100 rounded-full mb-3 border-2 border-amber-300 shadow-md animate-float">
+                        <svg viewBox="0 0 140 120" class="w-24 h-20">
+                            <!-- Bông lúa nước trái -->
+                            <path d="M42,102 C22,85 16,58 26,30" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+                            <ellipse cx="23" cy="40" rx="4" ry="8" transform="rotate(-25 23 40)" fill="#f59e0b" />
+                            <ellipse cx="20" cy="56" rx="4" ry="8" transform="rotate(-35 20 56)" fill="#f59e0b" />
+                            <ellipse cx="23" cy="72" rx="4" ry="8" transform="rotate(-45 23 72)" fill="#f59e0b" />
+                            <ellipse cx="31" cy="86" rx="4" ry="8" transform="rotate(-55 31 86)" fill="#f59e0b" />
+                            <!-- Bông lúa nước phải -->
+                            <path d="M98,102 C118,85 124,58 114,30" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+                            <ellipse cx="117" cy="40" rx="4" ry="8" transform="rotate(25 117 40)" fill="#f59e0b" />
+                            <ellipse cx="120" cy="56" rx="4" ry="8" transform="rotate(35 120 56)" fill="#f59e0b" />
+                            <ellipse cx="117" cy="72" rx="4" ry="8" transform="rotate(45 117 72)" fill="#f59e0b" />
+                            <ellipse cx="109" cy="86" rx="4" ry="8" transform="rotate(55 109 86)" fill="#f59e0b" />
+                            <!-- Mặt trống đồng & Ngôi sao vàng ở giữa -->
+                            <circle cx="70" cy="58" r="36" fill="#b91c1c" stroke="#f59e0b" stroke-width="4" />
+                            <circle cx="70" cy="58" r="28" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3 2" />
+                            <polygon points="70,32 77,50 96,50 81,61 86,79 70,68 54,79 59,61 44,50 63,50" fill="#facc15" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-red-700 mb-2">CHINH PHỤC LỊCH SỬ & ĐỊA LÍ</h2>
+                    <p class="text-slate-600 font-semibold text-sm sm:text-base">Tự hào Con Rồng Cháu Tiên • Vững bước hành trình khám phá cội nguồn dân tộc!</p>
+                </div>
+
+                <!-- 4 Biểu tượng Văn hóa & Tinh thần Việt -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7 max-w-3xl mx-auto">
+                    <div class="bg-gradient-to-br from-red-50 to-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center shadow-sm hover:scale-105 transition">
+                        <div class="w-10 h-10 mx-auto mb-1.5 bg-red-600 text-yellow-300 rounded-full flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div class="font-extrabold text-xs sm:text-sm text-red-800">Vua Hùng Dựng Nước</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Cội nguồn Văn Lang</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-3 text-center shadow-sm hover:scale-105 transition">
+                        <div class="w-10 h-10 mx-auto mb-1.5 bg-amber-600 text-yellow-200 rounded-full flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div class="font-extrabold text-xs sm:text-sm text-amber-900">Trống Đồng Đông Sơn</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Tinh hoa văn hóa Việt</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-emerald-50 to-lime-50 border-2 border-emerald-200 rounded-2xl p-3 text-center shadow-sm hover:scale-105 transition">
+                        <div class="w-10 h-10 mx-auto mb-1.5 bg-emerald-600 text-yellow-200 rounded-full flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="font-extrabold text-xs sm:text-sm text-emerald-900">Văn Minh Lúa Nước</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Cần cù, sáng tạo</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-rose-50 to-orange-50 border-2 border-rose-200 rounded-2xl p-3 text-center shadow-sm hover:scale-105 transition">
+                        <div class="w-10 h-10 mx-auto mb-1.5 bg-rose-600 text-yellow-300 rounded-full flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+                        <div class="font-extrabold text-xs sm:text-sm text-rose-900">Tinh Thần Việt Nam</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Đoàn kết & Bất khuất</div>
+                    </div>
+                </div>
+
+                <!-- Form nhập thông tin & Chọn chế độ -->
+                <div class="max-w-lg mx-auto space-y-4 mb-2 bg-amber-50/90 p-6 rounded-2xl border-2 border-amber-300 shadow-inner">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-extrabold text-amber-900 uppercase mb-1">
+                                <i class="fa-solid fa-user-pen mr-1 text-red-600"></i> Họ và tên học sinh
+                            </label>
+                            <input id="input-name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-red-500 focus:outline-none font-bold text-slate-800 bg-white shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-amber-900 uppercase mb-1">
+                                <i class="fa-solid fa-chalkboard-user mr-1 text-red-600"></i> Lớp
+                            </label>
+                            <input id="input-class" type="text" placeholder="VD: 5A1" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-red-500 focus:outline-none font-bold text-slate-800 bg-white shadow-sm uppercase">
+                        </div>
+                    </div>
+
+                    <p id="login-error" class="hidden text-center text-sm font-extrabold text-red-600 bg-red-100 py-2 px-3 rounded-xl border border-red-300">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Em hãy nhập đầy đủ Họ tên và Lớp trước khi bắt đầu nhé!
+                    </p>
+
+                    <div class="pt-2 space-y-3">
+                        <button type="button" onclick="startGame('unified')" class="btn-game w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 text-white py-3.5 px-5 rounded-2xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-layer-group text-yellow-300"></i> Thử thách 1: Phiếu Ôn Tập Gộp Chung (10 câu)
+                        </button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="startGame('quick')" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-bolt text-yellow-300"></i> Thử thách 2: Thi nhanh (10 câu)
+                            </button>
+                            <button type="button" onclick="startGame('full')" class="btn-game bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-crown text-yellow-300"></i> Thử thách 3: Trọn bộ 22 câu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 2A: CHẾ ĐỘ PHIẾU ÔN TẬP GỘP CHUNG (1 TRANG DUY NHẤT CHO HỌC SINH TIỂU HỌC) -->
+            <div id="screen-unified" class="hidden space-y-6 animate-pop">
+                <!-- Thanh hướng dẫn & nhảy nhanh đến câu hỏi -->
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-5 border-4 border-amber-400">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-red-700 flex items-center gap-2">
+                                <i class="fa-solid fa-scroll text-amber-500"></i> PHIẾU ÔN TẬP LỊCH SỬ & ĐỊA LÍ LỚP 5
+                            </h2>
+                            <p class="text-xs sm:text-sm font-bold text-slate-600">Em hãy vượt qua 10 thử thách bên dưới rồi bấm <b>"Nộp bài & Xem điểm"</b> nhé!</p>
+                        </div>
+                        <span class="bg-amber-100 text-amber-900 font-extrabold px-3 py-1.5 rounded-xl text-xs sm:text-sm border border-amber-300">
+                            10 Thử thách
+                        </span>
+                    </div>
+                    <!-- Các nút nhảy nhanh tới từng câu -->
+                    <div id="unified-nav-pills" class="flex flex-wrap gap-2 pt-2 border-t border-amber-100">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Danh sách tất cả câu hỏi gộp chung -->
+                <div id="unified-questions-list" class="space-y-6">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- Nút nộp bài tổng hợp -->
+                <div class="bg-white/95 rounded-3xl shadow-2xl p-6 border-4 border-emerald-400 text-center">
+                    <p class="font-extrabold text-slate-700 mb-4 text-base sm:text-lg">
+                        🌟 Em đã kiểm tra kĩ các câu trả lời của mình chưa?
+                    </p>
+                    <button type="button" onclick="submitUnifiedExam()" class="btn-game bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl inline-flex items-center gap-3 shadow-xl cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i> NỘP BÀI & XEM KẾT QUẢ
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 2B: CHẾ ĐỘ THI TỪNG CÂU -->
+            <div id="screen-game" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-8 border-4 border-amber-400 animate-pop">
+                <!-- Thanh tiến trình -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-600 mb-1.5">
+                        <span id="q-topic" class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Chủ đề: Đất nước và con người</span>
+                        <span>Thử thách <span id="q-current" class="text-red-600 text-base">1</span> / <span id="q-total">10</span></span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5 shadow-inner">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-red-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Nhãn loại câu hỏi -->
+                <div class="flex items-center justify-between mb-3">
+                    <span id="q-type-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700">
+                        <i class="fa-solid fa-star"></i> Trắc nghiệm
+                    </span>
+                    <span id="q-points-badge" class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                        +100 điểm
+                    </span>
+                </div>
+
+                <!-- Vùng hiển thị nội dung câu hỏi động -->
+                <div id="question-container" class="min-h-[280px] flex flex-col justify-between">
+                    <!-- Nội dung sẽ được render bằng JS -->
+                </div>
+
+                <!-- Hộp phản hồi kết quả sau mỗi câu -->
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl border-2 animate-pop">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="text-3xl mt-0.5">🎉</div>
+                        <div class="flex-grow">
+                            <h4 id="feedback-title" class="font-extrabold text-lg">Chính xác!</h4>
+                            <p id="feedback-desc" class="text-sm font-medium mt-1 text-slate-700"></p>
+                        </div>
+                        <button onclick="nextQuestion()" class="btn-game bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap flex items-center gap-2">
+                            Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 3: TỔNG KẾT & BẢNG VÀNG -->
+            <div id="screen-result" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-10 border-4 border-yellow-400 text-center animate-pop">
+                <div class="relative inline-block mb-4">
+                    <div class="w-24 h-24 bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 rounded-full flex items-center justify-center text-white text-5xl shadow-lg mx-auto border-4 border-white animate-bounce">
+                        <i class="fa-solid fa-trophy text-yellow-200"></i>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-red-700 mb-1">HOÀN THÀNH XUẤT SẮC!</h2>
+                <p id="res-rank-title" class="text-lg font-extrabold text-amber-600 mb-6">Danh hiệu: Trạng Nguyên Sử Việt</p>
+
+                <!-- Thẻ chứng nhận thành tích mang họa tiết Bông lúa & Trống đồng -->
+                <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-6 max-w-lg mx-auto mb-6 shadow-md relative overflow-hidden">
+                    <div class="flex items-center justify-center gap-2 text-xs font-extrabold text-amber-700 uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-wheat-awn text-amber-600"></i>
+                        <span>Chứng nhận Nhà Sử Học Nhí Đất Việt</span>
+                        <i class="fa-solid fa-wheat-awn text-amber-600"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold text-slate-800 mb-1" id="res-name">Nguyễn Văn An</div>
+                    <div class="inline-block bg-red-100 text-red-700 font-extrabold px-3 py-0.5 rounded-full text-sm mb-4" id="res-class">Lớp: 5A1</div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-amber-200">
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <div class="text-xs font-bold text-slate-400">TỔNG ĐIỂM</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-amber-600" id="res-score">1000</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <div class="text-xs font-bold text-slate-400">THỜI GIAN</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-600" id="res-time">02:15</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm">
+                            <div class="text-xs font-bold text-slate-400">CHÍNH XÁC</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-blue-600" id="res-accuracy">10/10</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng xếp hạng cục bộ -->
+                <div class="max-w-lg mx-auto mb-8 text-left">
+                    <h3 class="font-extrabold text-slate-700 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-ranking-star text-amber-500"></i> Bảng Vàng Thành Tích (Trên máy này)
+                    </h3>
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden max-h-48 overflow-y-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-200 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="py-2 px-3 text-left">#</th>
+                                    <th class="py-2 px-3 text-left">Học sinh</th>
+                                    <th class="py-2 px-3 text-center">Lớp</th>
+                                    <th class="py-2 px-3 text-right">Điểm</th>
+                                    <th class="py-2 px-3 text-right">Thời gian</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body" class="divide-y divide-slate-200 font-semibold">
+                                <!-- Dữ liệu bảng xếp hạng -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button type="button" id="btn-review-unified" onclick="reviewUnifiedAnswers()" class="hidden btn-game bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-2xl font-extrabold flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-eye"></i> Xem lại bài vừa làm
+                    </button>
+                    <button type="button" onclick="restartSameMode()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-2xl font-extrabold flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i> Chơi lại lượt mới
+                    </button>
+                    <button type="button" onclick="backToHome()" class="btn-game bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-extrabold flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-house"></i> Đổi học sinh / Chế độ
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="text-center py-3 text-xs font-bold text-amber-950/80 relative z-10">
+        🌾 Ôn tập Lịch sử & Địa lí Lớp 5 • Tự hào truyền thống Vua Hùng - Trống đồng Đông Sơn - Tinh thần Việt Nam 🇻🇳
+    </footer>
+
+    <!-- Canvas pháo hoa chúc mừng -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        /* =========================================================================
+           1. HỆ THỐNG ÂM THANH SINH ĐỘNG (WEB AUDIO API - BỌC TRY/CATCH AN TOÀN)
+           ========================================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (icon) {
+                icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            }
+            if (soundEnabled) playSound('click');
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        g.gain.setValueAtTime(0.2, now + idx * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.3);
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.start(now + idx * 0.08);
+                        o.stop(now + idx * 0.08 + 0.3);
+                    });
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.35);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'win') {
+                    const fanfare = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 1046.50];
+                    const times = [0, 0.12, 0.24, 0.36, 0.52, 0.68, 0.85];
+                    fanfare.forEach((freq, idx) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + times[idx]);
+                        g.gain.setValueAtTime(0.25, now + times[idx]);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.start(now + times[idx]);
+                        o.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (err) {
+                // Bỏ qua lỗi âm thanh nếu trình duyệt hạn chế để không làm gián đoạn trò chơi
+            }
+        }
+
+        /* =========================================================================
+           2. KHO DỮ LIỆU CÂU HỎI BÁM SÁT 100% TÀI LIỆU ÔN TẬP LỚP 5 (29 CÂU)
+           ========================================================================= */
+        const QUESTION_BANK = [
+            // --- CHỦ ĐỀ I: ĐẤT NƯỚC VÀ CON NGƯỜI VIỆT NAM ---
+            {
+                id: 1,
+                topic: "I. Đất nước & Con người Việt Nam",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Việt Nam nằm ở khu vực nào của châu Á và lãnh thổ gồm những bộ phận nào?",
+                options: [
+                    "Khu vực Đông Nam Á; gồm đất liền, vùng biển và vùng trời",
+                    "Khu vực Đông Á; chỉ gồm phần đất liền và các đảo",
+                    "Khu vực Nam Á; gồm đất liền, hải đảo và vùng trời",
+                    "Khu vực Đông Nam Á; chỉ gồm đất liền và vùng biển"
+                ],
+                answer: 0,
+                explanation: "Việt Nam nằm ở khu vực Đông Nam Á. Lãnh thổ Việt Nam thống nhất và toàn vẹn gồm: đất liền, vùng biển và vùng trời."
+            },
+            {
+                id: 2,
+                topic: "I. Biểu tượng Quốc gia",
+                type: "matching",
+                points: 150,
+                question: "Thử thách ghép nối: Nối biểu tượng Quốc gia Việt Nam với đặc điểm tương ứng.",
+                pairs: [
+                    { left: "Quốc kì Việt Nam", right: "Nền đỏ, ở giữa có ngôi sao vàng năm cánh" },
+                    { left: "Quốc huy Việt Nam", right: "Hình tròn, nền đỏ, sao vàng, bông lúa bao quanh, nửa bánh xe răng" },
+                    { left: "Quốc ca Việt Nam", right: "Nhạc và lời của bài hát Tiến quân ca" },
+                    { left: "Đơn vị hành chính cấp tỉnh", right: "Ví dụ: Thành phố Hồ Chí Minh" }
+                ],
+                explanation: "Quốc kì (cờ đỏ sao vàng), Quốc huy (hình tròn có bông lúa, bánh xe răng và dòng chữ CHXHCN Việt Nam), Quốc ca là bài Tiến quân ca."
+            },
+            {
+                id: 3,
+                topic: "I. Thiên nhiên Việt Nam",
+                type: "true_false",
+                points: 150,
+                question: "Thử thách Đúng / Sai: Đặc điểm tiêu biểu của thiên nhiên Việt Nam.",
+                statements: [
+                    { text: "Đồi núi chiếm khoảng ba phần tư diện tích phần đất liền, chủ yếu là đồi núi thấp.", isTrue: true },
+                    { text: "Đồng bằng có địa hình cao, hiểm trở và nhiều đèo dốc.", isTrue: false },
+                    { text: "Nước ta có khí hậu nhiệt đới ẩm gió mùa và mạng lưới sông ngòi dày đặc.", isTrue: true },
+                    { text: "Vùng biển Việt Nam thuộc Biển Đông; Phú Quốc được mệnh danh là 'Đảo Ngọc'.", isTrue: true }
+                ],
+                explanation: "Đồng bằng nước ta có địa hình thấp và tương đối bằng phẳng (nên nhận định số 2 là Sai)."
+            },
+            {
+                id: 4,
+                topic: "I. Biển, đảo Việt Nam",
+                type: "drag_fill",
+                points: 150,
+                question: "Thử thách điền từ: Chọn từ thích hợp điền vào chỗ trống.",
+                template: "Biển, đảo Việt Nam là một bộ phận quan trọng của [0] Việt Nam. Qua nhiều thế kỉ, ông cha ta không ngừng khẳng định và đấu tranh nhằm bảo vệ [1], các quyền và lợi ích hợp pháp của Việt Nam ở [2].",
+                blanks: ["lãnh thổ", "chủ quyền", "Biển Đông"],
+                distractors: ["đất liền", "biên giới", "Thái Bình Dương"],
+                explanation: "Biển, đảo Việt Nam là một bộ phận quan trọng của lãnh thổ Việt Nam, bảo vệ chủ quyền ở Biển Đông."
+            },
+            {
+                id: 5,
+                topic: "I. Dân cư và Dân tộc",
+                type: "puzzle",
+                points: 200,
+                question: "Thử thách lật mảnh ghép: Khám phá Đại gia đình các dân tộc Việt Nam!",
+                puzzleEmoji: "👨‍👩‍👧‍👦",
+                puzzleTitle: "54 DÂN TỘC ANH EM ĐOÀN KẾT",
+                subQuestions: [
+                    {
+                        q: "Nước ta có bao nhiêu dân tộc cùng chung sống?",
+                        options: ["54 dân tộc", "52 dân tộc", "63 dân tộc"],
+                        ans: 0
+                    },
+                    {
+                        q: "Dân tộc nào có số dân đông nhất nước ta?",
+                        options: ["Dân tộc Tày", "Dân tộc Kinh", "Dân tộc Thái"],
+                        ans: 1
+                    },
+                    {
+                        q: "Thành phố đảo đầu tiên của nước ta được mệnh danh là 'Đảo Ngọc' là:",
+                        options: ["Côn Đảo", "Cát Bà", "Phú Quốc"],
+                        ans: 2
+                    },
+                    {
+                        q: "Đồi núi chiếm khoảng bao nhiêu diện tích phần đất liền nước ta?",
+                        options: ["Ba phần tư (3/4)", "Một phần hai (1/2)", "Một phần tư (1/4)"],
+                        ans: 0
+                    }
+                ],
+                explanation: "Việt Nam có 54 dân tộc anh em cùng chung sống, trong đó dân tộc Kinh có số dân đông nhất."
+            },
+
+            // --- CHỦ ĐỀ II: NHỮNG QUỐC GIA ĐẦU TIÊN TRÊN LÃNH THỔ VIỆT NAM ---
+            {
+                id: 6,
+                topic: "II. Nước Văn Lang, Âu Lạc",
+                type: "true_false",
+                points: 150,
+                question: "Thử thách Đúng / Sai: Tìm hiểu về nước Văn Lang, Âu Lạc.",
+                statements: [
+                    { text: "1. Nhà nước Văn Lang ra đời khoảng thế kỉ VII trước Công nguyên (TCN).", isTrue: true },
+                    { text: "2. An Dương Vương lập nên nước Âu Lạc, đóng đô ở Cổ Loa (Hà Nội).", isTrue: true },
+                    { text: "3. Nghề chính của cư dân Văn Lang, Âu Lạc là chăn nuôi.", isTrue: false },
+                    { text: "4. Thời Văn Lang – Âu Lạc chưa có sự phân chia tầng lớp xã hội và chưa có người đứng đầu nhà nước.", isTrue: false }
+                ],
+                explanation: "Cư dân Văn Lang, Âu Lạc chủ yếu sống bằng nghề trồng lúa nước; xã hội đã có sự phân chia tầng lớp và có vua Hùng / An Dương Vương đứng đầu."
+            },
+            {
+                id: 7,
+                topic: "II. Vương quốc Phù Nam & Chăm-pa",
+                type: "matching",
+                points: 150,
+                question: "Thử thách ghép nối: Vương quốc Phù Nam và Vương quốc Chăm-pa.",
+                pairs: [
+                    { left: "Vương quốc Phù Nam", right: "Hình thành và phát triển chủ yếu ở khu vực Nam Bộ" },
+                    { left: "Truyền thuyết Hỗn Điền – Liễu Diệp", right: "Thể hiện sự ra đời của Vương quốc Phù Nam" },
+                    { left: "Vương quốc Chăm-pa", right: "Nằm ở khu vực Miền Trung nước ta ngày nay" },
+                    { left: "Đền tháp Mỹ Sơn", right: "Di sản văn hóa thế giới của cư dân Chăm-pa (UNESCO 1999)" }
+                ],
+                explanation: "Phù Nam ở Nam Bộ (gắn với truyền thuyết Hỗn Điền - Liễu Diệp); Chăm-pa ở Miền Trung (nổi bật với Đền tháp Mỹ Sơn)."
+            },
+            {
+                id: 8,
+                topic: "II. Vương quốc Chăm-pa",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Năm 1999, khu di tích nào của cư dân Chăm-pa được UNESCO ghi danh là Di sản văn hóa thế giới?",
+                options: [
+                    "Tháp Nhạn (Phú Yên)",
+                    "Đền tháp Mỹ Sơn",
+                    "Tháp Bà Po Nagar (Khánh Hòa)",
+                    "Hoàng thành Thăng Long"
+                ],
+                answer: 1,
+                explanation: "Đền tháp Mỹ Sơn là công trình kiến trúc đền tháp nổi bật nhất của Chăm-pa, được UNESCO công nhận năm 1999."
+            },
+
+            // --- CHỦ ĐỀ III: XÂY DỰNG VÀ BẢO VỆ ĐẤT NƯỚC VIỆT NAM ---
+            {
+                id: 9,
+                topic: "III. Đấu tranh giành độc lập thời Bắc thuộc",
+                type: "true_false",
+                points: 150,
+                question: "Thử thách Đúng / Sai: Các mốc thời gian khởi nghĩa thời Bắc thuộc.",
+                statements: [
+                    { text: "1. Năm 40, Hai Bà Trưng phất cờ khởi nghĩa.", isTrue: true },
+                    { text: "2. Năm 938, chiến thắng Bạch Đằng của Ngô Quyền.", isTrue: true },
+                    { text: "3. Năm 238, Bà Triệu phất cờ khởi nghĩa.", isTrue: false },
+                    { text: "4. Năm 542, Lí Bí lên ngôi vua.", isTrue: false }
+                ],
+                explanation: "Bà Triệu khởi nghĩa năm 248 (không phải 238); năm 542 Lí Bí phất cờ khởi nghĩa, đến năm 544 mới lên ngôi vua (Lý Nam Đế)."
+            },
+            {
+                id: 10,
+                topic: "III. Triều Lý và việc định đô ở Thăng Long",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Vì sao việc dời đô từ Hoa Lư ra Thăng Long của vua Lý Công Uẩn (năm 1010) có ý nghĩa quan trọng?",
+                options: [
+                    "Vì Thăng Long ở vùng núi cao hiểm trở dễ phòng thủ",
+                    "Vì Thăng Long nằm ở trung tâm đất nước, đất rộng bằng phẳng, khí hậu thuận lợi để mở mang kinh tế, văn hóa",
+                    "Vì Hoa Lư không còn người dân sinh sống",
+                    "Vì nhà Lý muốn mở rộng lãnh thổ sang phía Bắc"
+                ],
+                answer: 1,
+                explanation: "Thăng Long ở vị trí trung tâm đất nước, đất rộng bằng phẳng, khí hậu thuận lợi, tạo điều kiện phát triển kinh tế, văn hóa bền vững."
+            },
+            {
+                id: 11,
+                topic: "III. Chiếu dời đô - Vua Lý Thái Tổ",
+                type: "true_false",
+                points: 150,
+                question: "Thử thách Đúng / Sai: Ý nghĩa của 'Chiếu dời đô'.",
+                statements: [
+                    { text: "1. Chiếu dời đô thể hiện tầm nhìn sáng suốt của vua Lý Thái Tổ, mở ra thời kì phát triển mới của đất nước.", isTrue: true },
+                    { text: "2. Chiếu dời đô chỉ đơn thuần chuyển kinh đô mà không có lí do chính trị hay kinh tế nào.", isTrue: false },
+                    { text: "3. Chiếu dời đô chỉ để thể hiện quyền lực của vua và không có ý nghĩa chiến lược về địa lý.", isTrue: false },
+                    { text: "4. Vua Lý Thái Tổ muốn chọn nơi trung tâm đất nước để mưu toan nghiệp lớn, tính kế muôn đời cho con cháu.", isTrue: true }
+                ],
+                explanation: "Chiếu dời đô thể hiện tầm nhìn chiến lược sâu sắc về địa lí, chính trị và kinh tế của vua Lý Thái Tổ."
+            },
+            {
+                id: 12,
+                topic: "III. Triều Trần & Kháng chiến chống Mông - Nguyên",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Tinh thần đoàn kết của quân dân nhà Trần để lại cho em bài học gì trong học tập?",
+                options: [
+                    "Chỉ cần học giỏi một mình, không cần giúp đỡ bạn bè",
+                    "Biết đoàn kết, yêu thương giúp đỡ bạn bè; chủ động, sáng tạo, kiên trì vượt khó khăn thử thách",
+                    "Chỉ làm những bài tập dễ, bỏ qua bài tập khó",
+                    "Luôn tự hào và không cần cố gắng thêm nữa"
+                ],
+                answer: 1,
+                explanation: "Bài học quý giá từ nhà Trần là tinh thần đoàn kết, yêu thương bạn bè và sự chủ động, sáng tạo, kiên trì vượt qua thử thách."
+            },
+            {
+                id: 13,
+                topic: "III. Khởi nghĩa Lam Sơn & Triều Hậu Lê",
+                type: "drag_fill",
+                points: 150,
+                question: "Thử thách điền từ: Khởi nghĩa Lam Sơn và Triều Hậu Lê.",
+                template: "Khởi nghĩa Lam Sơn do [0] lãnh đạo nhằm đánh đuổi quân [1] xâm lược. Trải qua 10 năm chiến đấu gian khổ, nghĩa quân đã giành thắng lợi. Năm [2], Lê Lợi lên ngôi vua, lập ra Triều [3].",
+                blanks: ["Lê Lợi", "Minh", "1428", "Hậu Lê"],
+                distractors: ["Quang Trung", "Thanh", "1010", "Nhà Trần"],
+                explanation: "Lê Lợi lãnh đạo khởi nghĩa Lam Sơn chống quân Minh suốt 10 năm. Năm 1428, ông lên ngôi vua lập ra Triều Hậu Lê."
+            },
+            {
+                id: 14,
+                topic: "III. Triều Hậu Lê",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Nét chính nào sau đây đúng với lịch sử Việt Nam dưới Triều Hậu Lê?",
+                options: [
+                    "Vua nắm quyền tuyệt đối, trực tiếp chỉ huy quân đội; chú trọng phát triển kinh tế, nâng cao đời sống nhân dân",
+                    "Kinh đô được đặt tại vùng núi Hoa Lư (Ninh Bình)",
+                    "Các vua nhường ngôi sớm cho con để làm Thái thượng hoàng",
+                    "Triều đại phong kiến cuối cùng của Việt Nam"
+                ],
+                answer: 0,
+                explanation: "Dưới Triều Hậu Lê, vua nắm quyền tuyệt đối, trực tiếp chỉ huy quân đội và chú trọng phát triển kinh tế, nâng cao đời sống nhân dân."
+            },
+            {
+                id: 15,
+                topic: "III. Triều Nguyễn",
+                type: "drag_fill",
+                points: 150,
+                question: "Thử thách điền từ: Tìm hiểu về Triều Nguyễn.",
+                template: "Năm 1802, Nguyễn Ánh lên ngôi [0], lấy niên hiệu là [1], lập ra [2] và chọn [3] làm kinh đô.",
+                blanks: ["hoàng đế", "Gia Long", "triều Nguyễn", "Huế"],
+                distractors: ["Thăng Long", "Quang Trung", "triều Lý", "thái tử"],
+                explanation: "Năm 1802, Nguyễn Ánh lên ngôi hoàng đế, lấy niên hiệu Gia Long, lập ra triều Nguyễn và chọn Huế làm kinh đô."
+            },
+            {
+                id: 16,
+                topic: "III. Triều Nguyễn & Cố đô Huế",
+                type: "puzzle",
+                points: 200,
+                question: "Thử thách lật mảnh ghép: Khám phá Di sản văn hóa Triều Nguyễn!",
+                puzzleEmoji: "🏛️",
+                puzzleTitle: "NHÃ NHẠC CUNG ĐÌNH HUẾ",
+                subQuestions: [
+                    {
+                        q: "Cố đô Huế đã từng là kinh đô của triều đại nào?",
+                        options: ["Triều đại nhà Nguyễn", "Triều đại nhà Lý", "Triều đại nhà Trần"],
+                        ans: 0
+                    },
+                    {
+                        q: "Triều đại nhà Nguyễn có vị trí như thế nào trong lịch sử phong kiến Việt Nam?",
+                        options: ["Triều đại đầu tiên", "Triều đại phong kiến cuối cùng", "Triều đại thời Bắc thuộc"],
+                        ans: 1
+                    },
+                    {
+                        q: "Loại hình nghệ thuật cung đình đặc sắc nào gắn liền với Cố đô Huế?",
+                        options: ["Hát Quan họ", "Nhã nhạc cung đình Huế", "Đờn ca tài tử"],
+                        ans: 1
+                    },
+                    {
+                        q: "Triều Nguyễn quản lí một quốc gia thống nhất từ đâu đến đâu?",
+                        options: ["Từ ải Nam Quan đến mũi Cà Mau", "Từ Hà Nội đến Huế", "Từ Lạng Sơn đến Đà Nẵng"],
+                        ans: 0
+                    }
+                ],
+                explanation: "Triều Nguyễn (1802) là triều đại phong kiến cuối cùng của Việt Nam, đóng đô ở Huế, quản lí đất nước thống nhất từ ải Nam Quan đến mũi Cà Mau."
+            },
+            {
+                id: 17,
+                topic: "III. Địa đạo Củ Chi",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Địa đạo Củ Chi gắn liền với thời kì lịch sử nào của dân tộc ta?",
+                options: [
+                    "Cuộc kháng chiến chống quân xâm lược Mông – Nguyên",
+                    "Cuộc khởi nghĩa Lam Sơn chống quân Minh",
+                    "Cuộc chiến đấu kiên cường của quân và dân Củ Chi trong thời kì chống Mỹ càn quét",
+                    "Thời kì dựng nước Văn Lang – Âu Lạc"
+                ],
+                answer: 2,
+                explanation: "Địa đạo Củ Chi là 'vùng đất thép thành đồng', gắn liền với cuộc chiến đấu anh dũng của quân và dân Củ Chi trong thời kì kháng chiến chống Mỹ."
+            },
+            {
+                id: 18,
+                topic: "Tổng hợp kiến thức Lịch sử & Địa lí",
+                type: "matching",
+                points: 150,
+                question: "Thử thách: Ghép nối nhân vật lịch sử với sự kiện tương ứng.",
+                pairs: [
+                    { left: "Vua Lý Công Uẩn (Lý Thái Tổ)", right: "Ban Chiếu dời đô từ Hoa Lư ra Thăng Long (năm 1010)" },
+                    { left: "Anh hùng dân tộc Lê Lợi", right: "Lãnh đạo khởi nghĩa Lam Sơn, lập ra Triều Hậu Lê (1428)" },
+                    { left: "Nguyễn Phúc Ánh (Gia Long)", right: "Lập ra Triều Nguyễn năm 1802, chọn Huế làm kinh đô" },
+                    { left: "Ngô Quyền", right: "Làm nên chiến thắng Bạch Đằng lẫy lừng năm 938" }
+                ],
+                explanation: "Chúc mừng em đã nắm vững các mốc son và nhân vật lịch sử tiêu biểu của dân tộc!"
+            },
+            {
+                id: 19,
+                topic: "I. Quốc ca Việt Nam",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Quốc ca nước Cộng hoà xã hội chủ nghĩa Việt Nam là nhạc và lời của bài hát nào?",
+                options: [
+                    "Tiến quân ca (nhạc sĩ Văn Cao)",
+                    "Như có Bác trong ngày đại thắng",
+                    "Việt Nam quê hương tôi",
+                    "Giải phóng miền Nam"
+                ],
+                answer: 0,
+                explanation: "Quốc ca của nước Cộng hoà xã hội chủ nghĩa Việt Nam là nhạc và lời của bài hát Tiến quân ca."
+            },
+            {
+                id: 20,
+                topic: "I. Biển, đảo Việt Nam",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Vùng biển Việt Nam thuộc biển nào? Thành phố đảo đầu tiên của nước ta là ở đâu?",
+                options: [
+                    "Thuộc Biển Đông; thành phố đảo đầu tiên là Phú Quốc (Đảo Ngọc)",
+                    "Thuộc Biển Đông; thành phố đảo đầu tiên là Cát Bà",
+                    "Thuộc Thái Bình Dương; thành phố đảo đầu tiên là Côn Đảo",
+                    "Thuộc Ấn Độ Dương; thành phố đảo đầu tiên là Lý Sơn"
+                ],
+                answer: 0,
+                explanation: "Vùng biển Việt Nam thuộc Biển Đông. Phú Quốc trở thành thành phố đảo đầu tiên và được mệnh danh là 'Đảo Ngọc'."
+            },
+            {
+                id: 21,
+                topic: "II. Nước Văn Lang, Âu Lạc",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Nhà nước Văn Lang ra đời khi nào và cư dân chủ yếu sống bằng nghề gì?",
+                options: [
+                    "Khoảng thế kỉ VII trước Công nguyên; sống bằng nghề trồng lúa nước",
+                    "Khoảng thế kỉ I sau Công nguyên; sống bằng nghề buôn bán đường biển",
+                    "Khoảng thế kỉ X; sống bằng nghề thủ công mỹ nghệ",
+                    "Khoảng thế kỉ V trước Công nguyên; sống bằng nghề chăn nuôi du mục"
+                ],
+                answer: 0,
+                explanation: "Nhà nước Văn Lang ra đời khoảng thế kỉ VII trước Công nguyên. Cư dân Văn Lang, Âu Lạc chủ yếu sống bằng nghề trồng lúa nước."
+            },
+            {
+                id: 22,
+                topic: "III. Triều Nguyễn",
+                type: "mcq",
+                points: 100,
+                question: "Thử thách: Ai là người lập ra Triều Nguyễn, vào năm nào và quản lí đất nước từ đâu đến đâu?",
+                options: [
+                    "Nguyễn Phúc Ánh lập ra năm 1802; quản lí đất nước thống nhất từ ải Nam Quan đến mũi Cà Mau",
+                    "Vua Quang Trung lập ra năm 1789; quản lí từ Thăng Long đến Gia Định",
+                    "Vua Lê Lợi lập ra năm 1428; quản lí từ Bắc Bộ đến Trung Bộ",
+                    "Vua Lý Thái Tổ lập ra năm 1010; quản lí vùng đồng bằng Bắc Bộ"
+                ],
+                answer: 0,
+                explanation: "Nguyễn Phúc Ánh lập ra Triều Nguyễn vào năm 1802, quản lí một quốc gia thống nhất từ ải Nam Quan đến mũi Cà Mau."
+            }
+        ];
+
+        /* =========================================================================
+           3. QUẢN LÝ TRẠNG THÁI TRÒ CHƠI
+           ========================================================================= */
+        let gameState = {
+            playerName: "",
+            playerClass: "",
+            mode: "quick",
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            correctCount: 0,
+            secondsElapsed: 0,
+            timerInterval: null,
+            answeredCurrent: false,
+            unifiedSubmitted: false,
+            unifiedState: {},
+            matchingSelectedLeft: null,
+            matchingMatchedPairs: [],
+            dragAssignments: [],
+            puzzleSolved: []
+        };
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startGame(mode) {
+            try {
+                const nameEl = document.getElementById('input-name');
+                const classEl = document.getElementById('input-class');
+                const errorEl = document.getElementById('login-error');
+
+                let nameInput = nameEl ? nameEl.value.trim() : "";
+                let classInput = classEl ? classEl.value.trim() : "";
+
+                // Nếu học sinh chưa nhập tên, vẫn cho vào chơi ngay để không bị kẹt nút bấm!
+                if (!nameInput) nameInput = "Nhà Sử Học Nhí";
+                if (!classInput) classInput = "Lớp 5";
+
+                if (errorEl) errorEl.classList.add('hidden');
+                playSound('click');
+
+                gameState.playerName = nameInput;
+                gameState.playerClass = classInput.toUpperCase();
+                gameState.mode = mode;
+
+                if (mode === 'unified') {
+                    const selectedIndices = [0, 1, 2, 3, 5, 6, 8, 9, 12, 14];
+                    gameState.questions = selectedIndices.map(i => QUESTION_BANK[i]);
+                } else if (mode === 'quick') {
+                    gameState.questions = shuffleArray(QUESTION_BANK).slice(0, 10);
+                } else {
+                    gameState.questions = [...QUESTION_BANK];
+                }
+
+                gameState.currentIndex = 0;
+                gameState.score = 0;
+                gameState.correctCount = 0;
+                gameState.secondsElapsed = 0;
+                gameState.unifiedSubmitted = false;
+                gameState.unifiedState = {};
+
+                // Cập nhật giao diện HUD
+                document.getElementById('hud-name').textContent = gameState.playerName;
+                document.getElementById('hud-class').textContent = gameState.playerClass;
+                document.getElementById('hud-score').textContent = mode === 'unified' ? 'Đang làm' : '0';
+                document.getElementById('hud-timer').textContent = "00:00";
+                document.getElementById('hud-bar').classList.remove('hidden');
+
+                // Chuyển màn hình
+                document.getElementById('screen-start').classList.add('hidden');
+                document.getElementById('screen-result').classList.add('hidden');
+                document.getElementById('btn-review-unified').classList.add('hidden');
+
+                // Bắt đầu đếm giờ
+                if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+                gameState.timerInterval = setInterval(() => {
+                    gameState.secondsElapsed++;
+                    const timerEl = document.getElementById('hud-timer');
+                    if (timerEl) timerEl.textContent = formatTime(gameState.secondsElapsed);
+                }, 1000);
+
+                if (mode === 'unified') {
+                    document.getElementById('screen-game').classList.add('hidden');
+                    document.getElementById('screen-unified').classList.remove('hidden');
+                    renderUnifiedExam();
+                } else {
+                    document.getElementById('screen-unified').classList.add('hidden');
+                    document.getElementById('screen-game').classList.remove('hidden');
+                    renderQuestion();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error("Lỗi khởi động game:", err);
+            }
+        }
+
+        /* =========================================================================
+           3B. CHẾ ĐỘ PHIẾU ÔN TẬP GỘP CHUNG (1 TRANG DUY NHẤT DỄ THAO TÁC)
+           ========================================================================= */
+        function renderUnifiedExam() {
+            const navPills = document.getElementById('unified-nav-pills');
+            const listContainer = document.getElementById('unified-questions-list');
+            navPills.innerHTML = '';
+            listContainer.innerHTML = '';
+
+            gameState.questions.forEach((q, qIdx) => {
+                // Tạo nút điều hướng nhanh
+                navPills.innerHTML += `
+                    <a href="#u-card-${qIdx}" id="u-pill-${qIdx}" onclick="playSound('click')"
+                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-200 text-slate-700 font-extrabold text-xs sm:text-sm border border-slate-300 transition">
+                        Thử thách ${qIdx + 1}
+                    </a>
+                `;
+
+                // Khởi tạo dữ liệu lưu đáp án từng câu
+                gameState.unifiedState[qIdx] = {
+                    mcq: null,
+                    tf: q.statements ? new Array(q.statements.length).fill(null) : [],
+                    matchLeft: null,
+                    matchedIds: [],
+                    drag: q.blanks ? new Array(q.blanks.length).fill(null) : []
+                };
+
+                // Tạo khung thẻ câu hỏi
+                const card = document.createElement('div');
+                card.id = `u-card-${qIdx}`;
+                card.className = "bg-white/95 backdrop-blur-md rounded-3xl shadow-lg p-5 sm:p-7 border-2 border-amber-300 scroll-mt-24 transition";
+
+                let innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-amber-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-red-600 text-white font-extrabold flex items-center justify-center text-sm shadow">${qIdx + 1}</span>
+                            <span class="font-extrabold text-amber-800 text-xs sm:text-sm bg-amber-100 px-3 py-1 rounded-full">${q.topic}</span>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-500">+${q.points} điểm</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-4 leading-relaxed">${q.question}</h3>
+                `;
+
+                if (q.type === 'mcq') {
+                    const labels = ['A', 'B', 'C', 'D'];
+                    innerHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+                    q.options.forEach((opt, optIdx) => {
+                        innerHTML += `
+                            <button id="u-mcq-${qIdx}-${optIdx}" onclick="uSelectMCQ(${qIdx}, ${optIdx})"
+                                class="text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 flex items-center gap-3 transition">
+                                <span class="w-8 h-8 rounded-xl bg-white border border-amber-300 text-amber-800 font-extrabold flex items-center justify-center shrink-0">${labels[optIdx]}</span>
+                                <span class="text-sm">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    innerHTML += `</div>`;
+                } else if (q.type === 'true_false') {
+                    innerHTML += `<div class="space-y-2.5">`;
+                    q.statements.forEach((st, stIdx) => {
+                        innerHTML += `
+                            <div id="u-tf-row-${qIdx}-${stIdx}" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                <span class="font-bold text-slate-700 text-sm">${st.text}</span>
+                                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                    <button id="u-tf-${qIdx}-${stIdx}-true" onclick="uSelectTF(${qIdx}, ${stIdx}, true)"
+                                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white hover:bg-emerald-50 transition">
+                                        Đúng (Đ)
+                                    </button>
+                                    <button id="u-tf-${qIdx}-${stIdx}-false" onclick="uSelectTF(${qIdx}, ${stIdx}, false)"
+                                        class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white hover:bg-rose-50 transition">
+                                        Sai (S)
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    innerHTML += `</div>`;
+                } else if (q.type === 'matching') {
+                    const leftItems = q.pairs.map((p, idx) => ({ id: idx, text: p.left }));
+                    const rightItems = shuffleArray(q.pairs.map((p, idx) => ({ id: idx, text: p.right })));
+                    innerHTML += `
+                        <p class="text-xs font-bold text-amber-700 mb-3"><i class="fa-solid fa-hand-pointer mr-1"></i> Bấm 1 ô bên trái rồi bấm ô đúng bên phải:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-2">
+                                ${leftItems.map(item => `
+                                    <button id="u-ml-${qIdx}-${item.id}" onclick="uSelectMatchLeft(${qIdx}, ${item.id})"
+                                        class="w-full text-left p-3 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-xs sm:text-sm text-amber-950 transition">
+                                        ${item.text}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="space-y-2">
+                                ${rightItems.map(item => `
+                                    <button id="u-mr-${qIdx}-${item.id}" onclick="uSelectMatchRight(${qIdx}, ${item.id})"
+                                        class="w-full text-left p-3 rounded-xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 font-bold text-xs sm:text-sm text-slate-800 transition">
+                                        ${item.text}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (q.type === 'drag_fill') {
+                    const wordBank = shuffleArray([...q.blanks, ...q.distractors]);
+                    let formattedText = q.template;
+                    q.blanks.forEach((_, bIdx) => {
+                        formattedText = formattedText.replace(
+                            `[${bIdx}]`,
+                            `<span id="u-dz-${qIdx}-${bIdx}" onclick="uClearDropZone(${qIdx}, ${bIdx})" class="drop-zone font-extrabold text-amber-800 text-sm">...</span>`
+                        );
+                    });
+                    innerHTML += `
+                        <p class="text-xs font-bold text-emerald-700 mb-3"><i class="fa-solid fa-hand-pointer mr-1"></i> Bấm chọn từ bên dưới để điền vào chỗ trống:</p>
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 text-sm sm:text-base leading-loose font-semibold text-slate-800 mb-3">
+                            ${formattedText}
+                        </div>
+                        <div class="flex flex-wrap gap-2 bg-slate-100 p-3 rounded-xl">
+                            ${wordBank.map((word, wIdx) => `
+                                <button id="u-wc-${qIdx}-${wIdx}" onclick="uClickWordChip(${qIdx}, '${word}', ${wIdx})"
+                                    class="bg-white border-2 border-emerald-400 text-emerald-900 font-extrabold px-3 py-1.5 rounded-xl shadow-sm hover:bg-emerald-50 text-xs sm:text-sm transition">
+                                    ${word}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                // Khung giải thích (ẩn cho tới khi nộp bài)
+                innerHTML += `
+                    <div id="u-exp-${qIdx}" class="hidden mt-4 p-3.5 rounded-2xl bg-blue-50 border border-blue-300 text-xs sm:text-sm font-semibold text-slate-700">
+                        <strong class="text-blue-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Kiến thức ghi nhớ:</strong> ${q.explanation}
+                    </div>
+                `;
+
+                card.innerHTML = innerHTML;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function markUnifiedPillDone(qIdx, isDone) {
+            const pill = document.getElementById(`u-pill-${qIdx}`);
+            if (!pill) return;
+            if (isDone) {
+                pill.className = "px-3 py-1.5 rounded-xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm border border-emerald-600 shadow-sm transition";
+            } else {
+                pill.className = "px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-200 text-slate-700 font-extrabold text-xs sm:text-sm border border-slate-300 transition";
+            }
+        }
+
+        function uSelectMCQ(qIdx, optIdx) {
+            if (gameState.unifiedSubmitted) return;
+            playSound('click');
+            gameState.unifiedState[qIdx].mcq = optIdx;
+            const q = gameState.questions[qIdx];
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`u-mcq-${qIdx}-${idx}`);
+                if (idx === optIdx) {
+                    btn.className = "text-left p-3.5 rounded-2xl border-2 border-amber-500 bg-amber-100 font-extrabold text-amber-950 flex items-center gap-3 shadow-sm transition";
+                } else {
+                    btn.className = "text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-400 font-bold text-slate-700 flex items-center gap-3 transition";
+                }
+            });
+            markUnifiedPillDone(qIdx, true);
+        }
+
+        function uSelectTF(qIdx, stIdx, val) {
+            if (gameState.unifiedSubmitted) return;
+            playSound('click');
+            gameState.unifiedState[qIdx].tf[stIdx] = val;
+            const btnT = document.getElementById(`u-tf-${qIdx}-${stIdx}-true`);
+            const btnF = document.getElementById(`u-tf-${qIdx}-${stIdx}-false`);
+            btnT.className = val === true
+                ? "px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-emerald-600 bg-emerald-500 text-white shadow"
+                : "px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-600";
+            btnF.className = val === false
+                ? "px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-rose-600 bg-rose-500 text-white shadow"
+                : "px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-600";
+
+            const allAnswered = !gameState.unifiedState[qIdx].tf.includes(null);
+            markUnifiedPillDone(qIdx, allAnswered);
+        }
+
+        function uSelectMatchLeft(qIdx, leftId) {
+            if (gameState.unifiedSubmitted) return;
+            const st = gameState.unifiedState[qIdx];
+            if (st.matchedIds.includes(leftId)) return;
+            playSound('click');
+
+            if (st.matchLeft !== null) {
+                const prev = document.getElementById(`u-ml-${qIdx}-${st.matchLeft}`);
+                if (prev) prev.classList.remove('ring-4', 'ring-amber-500', 'bg-amber-200');
+            }
+            st.matchLeft = leftId;
+            document.getElementById(`u-ml-${qIdx}-${leftId}`).classList.add('ring-4', 'ring-amber-500', 'bg-amber-200');
+        }
+
+        function uSelectMatchRight(qIdx, rightId) {
+            if (gameState.unifiedSubmitted) return;
+            const st = gameState.unifiedState[qIdx];
+            if (st.matchLeft === null || st.matchedIds.includes(rightId)) return;
+
+            const leftId = st.matchLeft;
+            const leftEl = document.getElementById(`u-ml-${qIdx}-${leftId}`);
+            const rightEl = document.getElementById(`u-mr-${qIdx}-${rightId}`);
+
+            if (leftId === rightId) {
+                playSound('correct');
+                st.matchedIds.push(leftId);
+                st.matchLeft = null;
+                leftEl.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-xs sm:text-sm text-emerald-900";
+                rightEl.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-bold text-xs sm:text-sm text-emerald-900";
+                leftEl.innerHTML += ' <i class="fa-solid fa-check text-emerald-600 float-right"></i>';
+
+                if (st.matchedIds.length === gameState.questions[qIdx].pairs.length) {
+                    markUnifiedPillDone(qIdx, true);
+                }
+            } else {
+                playSound('wrong');
+                rightEl.classList.add('animate-shake', 'border-red-500', 'bg-red-100');
+                setTimeout(() => rightEl.classList.remove('animate-shake', 'border-red-500', 'bg-red-100'), 400);
+            }
+        }
+
+        function uClickWordChip(qIdx, word, chipIdx) {
+            if (gameState.unifiedSubmitted) return;
+            const st = gameState.unifiedState[qIdx];
+            const emptyZone = st.drag.findIndex(x => x === null);
+            if (emptyZone === -1) return;
+
+            playSound('click');
+            st.drag[emptyZone] = { word, chipIdx };
+            const zoneEl = document.getElementById(`u-dz-${qIdx}-${emptyZone}`);
+            zoneEl.textContent = word;
+            zoneEl.classList.add('bg-emerald-200', 'border-emerald-600', 'text-emerald-950');
+            document.getElementById(`u-wc-${qIdx}-${chipIdx}`).classList.add('hidden');
+
+            markUnifiedPillDone(qIdx, !st.drag.includes(null));
+        }
+
+        function uClearDropZone(qIdx, zoneIdx) {
+            if (gameState.unifiedSubmitted) return;
+            const st = gameState.unifiedState[qIdx];
+            if (st.drag[zoneIdx] === null) return;
+
+            playSound('click');
+            const oldChip = st.drag[zoneIdx].chipIdx;
+            document.getElementById(`u-wc-${qIdx}-${oldChip}`).classList.remove('hidden');
+            st.drag[zoneIdx] = null;
+
+            const zoneEl = document.getElementById(`u-dz-${qIdx}-${zoneIdx}`);
+            zoneEl.textContent = '...';
+            zoneEl.classList.remove('bg-emerald-200', 'border-emerald-600', 'text-emerald-950');
+            markUnifiedPillDone(qIdx, false);
+        }
+
+        function submitUnifiedExam() {
+            gameState.unifiedSubmitted = true;
+            let totalScore = 0;
+            let correctQuestions = 0;
+
+            gameState.questions.forEach((q, qIdx) => {
+                const st = gameState.unifiedState[qIdx];
+                const card = document.getElementById(`u-card-${qIdx}`);
+                document.getElementById(`u-exp-${qIdx}`).classList.remove('hidden');
+                let isFullCorrect = false;
+
+                if (q.type === 'mcq') {
+                    isFullCorrect = st.mcq === q.answer;
+                    if (isFullCorrect) totalScore += q.points;
+                    q.options.forEach((_, optIdx) => {
+                        const btn = document.getElementById(`u-mcq-${qIdx}-${optIdx}`);
+                        if (optIdx === q.answer) {
+                            btn.className = "text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-900 flex items-center gap-3";
+                        } else if (optIdx === st.mcq && !isFullCorrect) {
+                            btn.className = "text-left p-3.5 rounded-2xl border-2 border-red-500 bg-red-100 font-extrabold text-red-900 flex items-center gap-3";
+                        }
+                    });
+                } else if (q.type === 'true_false') {
+                    let okCount = 0;
+                    q.statements.forEach((item, sIdx) => {
+                        const row = document.getElementById(`u-tf-row-${qIdx}-${sIdx}`);
+                        if (st.tf[sIdx] === item.isTrue) {
+                            okCount++;
+                            row.className = "p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5";
+                        } else {
+                            row.className = "p-3 rounded-2xl bg-red-50 border-2 border-red-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5";
+                        }
+                    });
+                    isFullCorrect = okCount === q.statements.length;
+                    totalScore += Math.round((okCount / q.statements.length) * q.points);
+                } else if (q.type === 'matching') {
+                    const matched = st.matchedIds.length;
+                    isFullCorrect = matched === q.pairs.length;
+                    totalScore += Math.round((matched / q.pairs.length) * q.points);
+                } else if (q.type === 'drag_fill') {
+                    let okBlanks = 0;
+                    q.blanks.forEach((correctWord, bIdx) => {
+                        const zoneEl = document.getElementById(`u-dz-${qIdx}-${bIdx}`);
+                        const chosen = st.drag[bIdx] ? st.drag[bIdx].word : null;
+                        if (chosen === correctWord) {
+                            okBlanks++;
+                            zoneEl.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-emerald-500 text-white font-extrabold";
+                        } else {
+                            zoneEl.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-red-500 text-white font-extrabold";
+                            zoneEl.insertAdjacentHTML('afterend', `<span class="inline-block px-2 py-0.5 mx-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">(${correctWord})</span>`);
+                        }
+                    });
+                    isFullCorrect = okBlanks === q.blanks.length;
+                    totalScore += Math.round((okBlanks / q.blanks.length) * q.points);
+                }
+
+                if (isFullCorrect) {
+                    correctQuestions++;
+                    card.classList.add('border-emerald-500');
+                } else {
+                    card.classList.add('border-rose-400');
+                }
+            });
+
+            gameState.score = totalScore;
+            gameState.correctCount = correctQuestions;
+
+            document.getElementById('screen-unified').classList.add('hidden');
+            document.getElementById('btn-review-unified').classList.remove('hidden');
+            finishGame();
+        }
+
+        function reviewUnifiedAnswers() {
+            playSound('click');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-unified').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        /* =========================================================================
+           4. RENDER TỪNG DẠNG CÂU HỎI ĐA DẠNG
+           ========================================================================= */
+        function renderQuestion() {
+            const q = gameState.questions[gameState.currentIndex];
+            gameState.answeredCurrent = false;
+
+            // Cập nhật thanh tiến trình & thông tin câu hỏi
+            document.getElementById('q-topic').textContent = q.topic;
+            document.getElementById('q-current').textContent = gameState.currentIndex + 1;
+            document.getElementById('q-total').textContent = gameState.questions.length;
+            document.getElementById('q-points-badge').textContent = `+${q.points} điểm`;
+
+            const progressPercent = ((gameState.currentIndex + 1) / gameState.questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Ẩn hộp phản hồi
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            const container = document.getElementById('question-container');
+            const badge = document.getElementById('q-type-badge');
+            container.innerHTML = '';
+
+            if (q.type === 'mcq') {
+                badge.innerHTML = '<i class="fa-solid fa-list-check"></i> Trắc nghiệm lựa chọn';
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-blue-100 text-blue-700";
+                renderMCQ(q, container);
+            } else if (q.type === 'true_false') {
+                badge.innerHTML = '<i class="fa-solid fa-check-double"></i> Đúng (Đ) hay Sai (S)';
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-700";
+                renderTrueFalse(q, container);
+            } else if (q.type === 'matching') {
+                badge.innerHTML = '<i class="fa-solid fa-link"></i> Ghép nối thông minh';
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800";
+                renderMatching(q, container);
+            } else if (q.type === 'drag_fill') {
+                badge.innerHTML = '<i class="fa-solid fa-hand-pointer"></i> Kéo thả / Điền khuyết';
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-700";
+                renderDragFill(q, container);
+            } else if (q.type === 'puzzle') {
+                badge.innerHTML = '<i class="fa-solid fa-puzzle-piece"></i> Lật mảnh ghép bí ẩn';
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-700";
+                renderPuzzle(q, container);
+            }
+        }
+
+        // --- DẠNG 1: TRẮC NGHIỆM (MCQ) ---
+        function renderMCQ(q, container) {
+            const labels = ['A', 'B', 'C', 'D'];
+            let html = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-5 leading-relaxed">${q.question}</h3>
+                <div class="grid grid-cols-1 gap-3">
+            `;
+            q.options.forEach((opt, idx) => {
+                html += `
+                    <button id="mcq-opt-${idx}" onclick="handleMCQSelect(${idx})" 
+                        class="btn-game text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 flex items-center gap-3 transition">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center shrink-0">${labels[idx]}</span>
+                        <span class="text-sm sm:text-base">${opt}</span>
+                    </button>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function handleMCQSelect(selectedIdx) {
+            if (gameState.answeredCurrent) return;
+            gameState.answeredCurrent = true;
+            const q = gameState.questions[gameState.currentIndex];
+            const isCorrect = selectedIdx === q.answer;
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`mcq-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.className = "p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-extrabold flex items-center gap-3";
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "p-4 rounded-2xl border-2 border-red-500 bg-red-100 text-red-900 font-extrabold flex items-center gap-3 animate-shake";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            finalizeQuestion(isCorrect, q.points, q.explanation);
+        }
+
+        // --- DẠNG 2: ĐÚNG / SAI NHIỀU MỆNH ĐỀ ---
+        function renderTrueFalse(q, container) {
+            gameState.tfSelections = new Array(q.statements.length).fill(null);
+
+            let html = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-4">${q.question}</h3>
+                <div class="space-y-3 mb-6">
+            `;
+            q.statements.forEach((st, idx) => {
+                html += `
+                    <div id="tf-row-${idx}" class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="font-bold text-slate-700 text-sm sm:text-base">${st.text}</span>
+                        <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                            <button id="tf-btn-${idx}-true" onclick="selectTF(${idx}, true)" 
+                                class="px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white hover:bg-emerald-50 transition">
+                                Đúng (Đ)
+                            </button>
+                            <button id="tf-btn-${idx}-false" onclick="selectTF(${idx}, false)" 
+                                class="px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white hover:bg-rose-50 transition">
+                                Sai (S)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `
+                </div>
+                <div class="text-right">
+                    <button id="btn-submit-tf" onclick="submitTrueFalse()" class="btn-game bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-2xl font-extrabold">
+                        <i class="fa-solid fa-check mr-1"></i> Kiểm tra đáp án
+                    </button>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function selectTF(idx, val) {
+            if (gameState.answeredCurrent) return;
+            playSound('click');
+            gameState.tfSelections[idx] = val;
+
+            const btnTrue = document.getElementById(`tf-btn-${idx}-true`);
+            const btnFalse = document.getElementById(`tf-btn-${idx}-false`);
+
+            btnTrue.className = val === true 
+                ? "px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-emerald-600 bg-emerald-500 text-white shadow"
+                : "px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-600";
+
+            btnFalse.className = val === false 
+                ? "px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-rose-600 bg-rose-500 text-white shadow"
+                : "px-4 py-2 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-600";
+        }
+
+        function submitTrueFalse() {
+            if (gameState.answeredCurrent) return;
+            if (gameState.tfSelections.includes(null)) {
+                playSound('wrong');
+                const btn = document.getElementById('btn-submit-tf');
+                btn.classList.add('animate-shake');
+                setTimeout(() => btn.classList.remove('animate-shake'), 400);
+                return;
+            }
+
+            gameState.answeredCurrent = true;
+            document.getElementById('btn-submit-tf').classList.add('hidden');
+            const q = gameState.questions[gameState.currentIndex];
+            let correctItems = 0;
+
+            q.statements.forEach((st, idx) => {
+                const row = document.getElementById(`tf-row-${idx}`);
+                const userVal = gameState.tfSelections[idx];
+                if (userVal === st.isTrue) {
+                    correctItems++;
+                    row.className = "p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                } else {
+                    row.className = "p-3.5 rounded-2xl bg-red-50 border-2 border-red-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                }
+            });
+
+            const allCorrect = correctItems === q.statements.length;
+            const earned = Math.round((correctItems / q.statements.length) * q.points);
+            finalizeQuestion(allCorrect, earned, q.explanation, `Em làm đúng ${correctItems}/${q.statements.length} ý!`);
+        }
+
+        // --- DẠNG 3: GHÉP NỐI CẶP THÔNG TIN ---
+        function renderMatching(q, container) {
+            gameState.matchingSelectedLeft = null;
+            gameState.matchingMatchedPairs = [];
+
+            const leftItems = q.pairs.map((p, idx) => ({ id: idx, text: p.left }));
+            const rightItems = shuffleArray(q.pairs.map((p, idx) => ({ id: idx, text: p.right })));
+
+            let html = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-2">${q.question}</h3>
+                <p class="text-xs font-bold text-amber-700 mb-4"><i class="fa-solid fa-circle-info mr-1"></i> Nhấn chọn một ô bên trái, sau đó nhấn chọn ô tương ứng ở bên phải để nối cặp.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-2.5" id="match-left-col">
+            `;
+            leftItems.forEach(item => {
+                html += `
+                    <button id="match-left-${item.id}" onclick="selectMatchLeft(${item.id})"
+                        class="w-full text-left p-3.5 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-sm text-amber-950 transition shadow-sm">
+                        ${item.text}
+                    </button>
+                `;
+            });
+            html += `</div><div class="space-y-2.5" id="match-right-col">`;
+            rightItems.forEach(item => {
+                html += `
+                    <button id="match-right-${item.id}" onclick="selectMatchRight(${item.id})"
+                        class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 font-bold text-sm text-slate-800 transition shadow-sm">
+                        ${item.text}
+                    </button>
+                `;
+            });
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function selectMatchLeft(id) {
+            if (gameState.answeredCurrent || gameState.matchingMatchedPairs.includes(id)) return;
+            playSound('click');
+
+            // Bỏ chọn cũ
+            if (gameState.matchingSelectedLeft !== null) {
+                const prev = document.getElementById(`match-left-${gameState.matchingSelectedLeft}`);
+                if (prev) prev.classList.remove('ring-4', 'ring-amber-500', 'bg-amber-200');
+            }
+
+            gameState.matchingSelectedLeft = id;
+            const curr = document.getElementById(`match-left-${id}`);
+            curr.classList.add('ring-4', 'ring-amber-500', 'bg-amber-200');
+        }
+
+        function selectMatchRight(rightId) {
+            if (gameState.answeredCurrent || gameState.matchingSelectedLeft === null) return;
+            if (gameState.matchingMatchedPairs.includes(rightId)) return;
+
+            const leftId = gameState.matchingSelectedLeft;
+            const leftEl = document.getElementById(`match-left-${leftId}`);
+            const rightEl = document.getElementById(`match-right-${rightId}`);
+
+            if (leftId === rightId) {
+                // Ghép đúng!
+                playSound('correct');
+                gameState.matchingMatchedPairs.push(leftId);
+                gameState.matchingSelectedLeft = null;
+
+                leftEl.className = "w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-sm text-emerald-900 opacity-80 cursor-default";
+                rightEl.className = "w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-bold text-sm text-emerald-900 opacity-80 cursor-default";
+                leftEl.innerHTML += ' <i class="fa-solid fa-circle-check text-emerald-600 float-right mt-0.5"></i>';
+
+                const q = gameState.questions[gameState.currentIndex];
+                if (gameState.matchingMatchedPairs.length === q.pairs.length) {
+                    gameState.answeredCurrent = true;
+                    finalizeQuestion(true, q.points, q.explanation);
+                }
+            } else {
+                // Ghép sai -> rung nhẹ
+                playSound('wrong');
+                rightEl.classList.add('animate-shake', 'border-red-500', 'bg-red-100');
+                setTimeout(() => {
+                    rightEl.classList.remove('animate-shake', 'border-red-500', 'bg-red-100');
+                }, 450);
+            }
+        }
+
+        // --- DẠNG 4: KÉO THẢ / NHẤN ĐIỀN KHUYẾT ---
+        function renderDragFill(q, container) {
+            gameState.dragAssignments = new Array(q.blanks.length).fill(null);
+            const wordBank = shuffleArray([...q.blanks, ...q.distractors]);
+
+            // Tạo đoạn văn có chỗ trống
+            let formattedText = q.template;
+            q.blanks.forEach((_, idx) => {
+                formattedText = formattedText.replace(
+                    `[${idx}]`,
+                    `<span id="drop-zone-${idx}" onclick="clearDropZone(${idx})" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, ${idx})" class="drop-zone font-extrabold text-amber-800 text-sm sm:text-base">...</span>`
+                );
+            });
+
+            let html = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-2">${q.question}</h3>
+                <p class="text-xs font-bold text-emerald-700 mb-4"><i class="fa-solid fa-hand-pointer mr-1"></i> Em có thể kéo thả thẻ từ bên dưới vào ô trống, hoặc nhấn chọn thẻ từ để tự động điền!</p>
+                
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-5 text-base sm:text-lg leading-loose font-semibold text-slate-800 mb-5 shadow-inner">
+                    ${formattedText}
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 justify-center bg-slate-100 p-4 rounded-2xl border border-slate-200 mb-5" id="word-bank">
+            `;
+            wordBank.forEach((word, idx) => {
+                html += `
+                    <div id="word-chip-${idx}" draggable="true" ondragstart="handleDragStart(event, '${word}', ${idx})" onclick="clickWordChip('${word}', ${idx})"
+                        class="draggable-chip bg-white border-2 border-emerald-400 text-emerald-900 font-extrabold px-4 py-2 rounded-xl shadow-sm hover:bg-emerald-50 text-sm sm:text-base">
+                        ${word}
+                    </div>
+                `;
+            });
+            html += `
+                </div>
+                <div class="text-right">
+                    <button id="btn-submit-drag" onclick="submitDragFill()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-2xl font-extrabold">
+                        <i class="fa-solid fa-check mr-1"></i> Kiểm tra bài điền
+                    </button>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function handleDragStart(ev, word, chipIdx) {
+            ev.dataTransfer.setData("text/plain", JSON.stringify({ word, chipIdx }));
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('drag-over');
+        }
+
+        function leaveDrop(ev) {
+            ev.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleDrop(ev, zoneIdx) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('drag-over');
+            if (gameState.answeredCurrent) return;
+
+            const data = JSON.parse(ev.dataTransfer.getData("text/plain"));
+            assignWordToZone(data.word, data.chipIdx, zoneIdx);
+        }
+
+        // Hỗ trợ nhấn chọn (thân thiện trên điện thoại & máy tính bảng)
+        function clickWordChip(word, chipIdx) {
+            if (gameState.answeredCurrent) return;
+            const emptyZoneIdx = gameState.dragAssignments.findIndex(item => item === null);
+            if (emptyZoneIdx !== -1) {
+                assignWordToZone(word, chipIdx, emptyZoneIdx);
+            }
+        }
+
+        function assignWordToZone(word, chipIdx, zoneIdx) {
+            playSound('click');
+            // Nếu ô trống đã có từ cũ, trả từ cũ về kho
+            if (gameState.dragAssignments[zoneIdx] !== null) {
+                const oldChipIdx = gameState.dragAssignments[zoneIdx].chipIdx;
+                document.getElementById(`word-chip-${oldChipIdx}`).classList.remove('hidden');
+            }
+
+            gameState.dragAssignments[zoneIdx] = { word, chipIdx };
+            const zoneEl = document.getElementById(`drop-zone-${zoneIdx}`);
+            zoneEl.textContent = word;
+            zoneEl.classList.add('bg-emerald-200', 'border-emerald-600', 'text-emerald-950');
+
+            document.getElementById(`word-chip-${chipIdx}`).classList.add('hidden');
+        }
+
+        function clearDropZone(zoneIdx) {
+            if (gameState.answeredCurrent || gameState.dragAssignments[zoneIdx] === null) return;
+            playSound('click');
+            const oldChipIdx = gameState.dragAssignments[zoneIdx].chipIdx;
+            document.getElementById(`word-chip-${oldChipIdx}`).classList.remove('hidden');
+
+            gameState.dragAssignments[zoneIdx] = null;
+            const zoneEl = document.getElementById(`drop-zone-${zoneIdx}`);
+            zoneEl.textContent = '...';
+            zoneEl.classList.remove('bg-emerald-200', 'border-emerald-600', 'text-emerald-950');
+        }
+
+        function submitDragFill() {
+            if (gameState.answeredCurrent) return;
+            if (gameState.dragAssignments.includes(null)) {
+                playSound('wrong');
+                const btn = document.getElementById('btn-submit-drag');
+                btn.classList.add('animate-shake');
+                setTimeout(() => btn.classList.remove('animate-shake'), 400);
+                return;
+            }
+
+            gameState.answeredCurrent = true;
+            document.getElementById('btn-submit-drag').classList.add('hidden');
+            const q = gameState.questions[gameState.currentIndex];
+            let correctBlanks = 0;
+
+            q.blanks.forEach((correctWord, idx) => {
+                const zoneEl = document.getElementById(`drop-zone-${idx}`);
+                const userWord = gameState.dragAssignments[idx].word;
+                if (userWord === correctWord) {
+                    correctBlanks++;
+                    zoneEl.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-emerald-500 text-white font-extrabold";
+                } else {
+                    zoneEl.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-red-500 text-white font-extrabold line-through";
+                    zoneEl.insertAdjacentHTML('afterend', `<span class="inline-block px-2 py-0.5 mx-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-sm">(${correctWord})</span>`);
+                }
+            });
+
+            const allCorrect = correctBlanks === q.blanks.length;
+            const earned = Math.round((correctBlanks / q.blanks.length) * q.points);
+            finalizeQuestion(allCorrect, earned, q.explanation, `Em điền đúng ${correctBlanks}/${q.blanks.length} chỗ trống!`);
+        }
+
+        // --- DẠNG 5: LẬT MẢNH GHÉP BÍ ẨN ---
+        function renderPuzzle(q, container) {
+            gameState.puzzleSolved = [false, false, false, false];
+            gameState.activePuzzleIdx = 0;
+
+            let html = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-3">${q.question}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                    <!-- Bảng 4 mảnh ghép bên trái -->
+                    <div class="md:col-span-5 relative aspect-square max-w-[260px] w-full mx-auto rounded-2xl overflow-hidden border-4 border-amber-400 shadow-lg bg-gradient-to-br from-red-600 to-amber-500 flex flex-col items-center justify-center text-white p-4 text-center">
+                        <div class="text-6xl mb-2 animate-float">${q.puzzleEmoji}</div>
+                        <div class="font-extrabold text-sm sm:text-base tracking-wide text-yellow-200">${q.puzzleTitle}</div>
+                        
+                        <!-- Lớp phủ 4 mảnh ghép -->
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-2">
+                            ${[0, 1, 2, 3].map(idx => `
+                                <button id="puzzle-tile-${idx}" onclick="selectPuzzleTile(${idx})"
+                                    class="puzzle-tile border border-white/40 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-2xl flex flex-col items-center justify-center transition">
+                                    <span>?</span>
+                                    <span class="text-xs font-semibold text-indigo-200">Mảnh ${idx + 1}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Vùng câu hỏi của mảnh ghép bên phải -->
+                    <div class="md:col-span-7 bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-5" id="puzzle-q-area">
+                        <!-- Render câu hỏi con tại đây -->
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+            renderPuzzleSubQuestion(0);
+        }
+
+        function selectPuzzleTile(idx) {
+            if (gameState.answeredCurrent || gameState.puzzleSolved[idx]) return;
+            playSound('click');
+            gameState.activePuzzleIdx = idx;
+            renderPuzzleSubQuestion(idx);
+        }
+
+        function renderPuzzleSubQuestion(idx) {
+            const q = gameState.questions[gameState.currentIndex];
+            const sub = q.subQuestions[idx];
+            const area = document.getElementById('puzzle-q-area');
+
+            // Đánh dấu mảnh đang chọn
+            [0, 1, 2, 3].forEach(i => {
+                const tile = document.getElementById(`puzzle-tile-${i}`);
+                if (tile && !gameState.puzzleSolved[i]) {
+                    tile.classList.toggle('bg-rose-600', i === idx);
+                    tile.classList.toggle('bg-indigo-600', i !== idx);
+                }
+            });
+
+            area.innerHTML = `
+                <div class="text-xs font-extrabold text-rose-600 uppercase mb-1">Mảnh ghép số ${idx + 1} / 4</div>
+                <h4 class="font-extrabold text-slate-800 text-base sm:text-lg mb-4">${sub.q}</h4>
+                <div class="space-y-2.5">
+                    ${sub.options.map((opt, optIdx) => `
+                        <button onclick="answerPuzzleSub(${idx}, ${optIdx})"
+                            class="btn-game w-full text-left p-3 rounded-xl bg-white border-2 border-rose-200 hover:border-rose-500 hover:bg-rose-100 font-bold text-sm sm:text-base text-slate-700 transition">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function answerPuzzleSub(tileIdx, optIdx) {
+            if (gameState.answeredCurrent) return;
+            const q = gameState.questions[gameState.currentIndex];
+            const sub = q.subQuestions[tileIdx];
+
+            if (optIdx === sub.ans) {
+                playSound('correct');
+                gameState.puzzleSolved[tileIdx] = true;
+                document.getElementById(`puzzle-tile-${tileIdx}`).classList.add('revealed');
+
+                // Tìm mảnh chưa mở tiếp theo
+                const nextIdx = gameState.puzzleSolved.findIndex(solved => !solved);
+                if (nextIdx !== -1) {
+                    renderPuzzleSubQuestion(nextIdx);
+                } else {
+                    // Đã mở hết 4 mảnh!
+                    gameState.answeredCurrent = true;
+                    document.getElementById('puzzle-q-area').innerHTML = `
+                        <div class="text-center py-6">
+                            <div class="text-4xl mb-2">🌟</div>
+                            <div class="font-extrabold text-emerald-700 text-lg">Tuyệt vời! Em đã mở toàn bộ bức tranh bí mật!</div>
+                        </div>
+                    `;
+                    finalizeQuestion(true, q.points, q.explanation);
+                }
+            } else {
+                playSound('wrong');
+                const area = document.getElementById('puzzle-q-area');
+                area.classList.add('animate-shake');
+                setTimeout(() => area.classList.remove('animate-shake'), 400);
+            }
+        }
+
+        /* =========================================================================
+           5. XỬ LÝ ĐIỂM SỐ, PHẢN HỒI VÀ CHUYỂN CÂU
+           ========================================================================= */
+        function finalizeQuestion(isCorrect, earnedPoints, explanation, customTitle = null) {
+            if (isCorrect) {
+                playSound('correct');
+                gameState.correctCount++;
+            } else if (earnedPoints === 0) {
+                playSound('wrong');
+            } else {
+                playSound('click');
+            }
+
+            gameState.score += earnedPoints;
+            document.getElementById('hud-score').textContent = gameState.score;
+
+            const box = document.getElementById('feedback-box');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const desc = document.getElementById('feedback-desc');
+
+            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-amber-50', 'border-amber-400', 'bg-red-50', 'border-red-400');
+
+            if (isCorrect) {
+                box.classList.add('bg-emerald-50', 'border-emerald-400');
+                icon.textContent = "🎉";
+                title.textContent = customTitle || `Chính xác! (+${earnedPoints} điểm)`;
+                title.className = "font-extrabold text-lg text-emerald-800";
+            } else if (earnedPoints > 0) {
+                box.classList.add('bg-amber-50', 'border-amber-400');
+                icon.textContent = "👏";
+                title.textContent = `${customTitle} (+${earnedPoints} điểm)`;
+                title.className = "font-extrabold text-lg text-amber-800";
+            } else {
+                box.classList.add('bg-red-50', 'border-red-400');
+                icon.textContent = "💡";
+                title.textContent = "Chưa chính xác rồi! Cùng xem lời giải nhé:";
+                title.className = "font-extrabold text-lg text-red-800";
+            }
+
+            desc.textContent = explanation;
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            gameState.currentIndex++;
+            if (gameState.currentIndex < gameState.questions.length) {
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        /* =========================================================================
+           6. MÀN HÌNH KẾT QUẢ, XẾP HẠNG VÀ PHÁO HOA
+           ========================================================================= */
+        function finishGame() {
+            clearInterval(gameState.timerInterval);
+            playSound('win');
+            launchConfetti();
+
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-unified').classList.add('hidden');
+            document.getElementById('hud-bar').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            const totalQ = gameState.questions.length;
+            const timeStr = formatTime(gameState.secondsElapsed);
+            const ratio = gameState.correctCount / totalQ;
+
+            let rankTitle = "Danh hiệu: Học Trò Chăm Chỉ 🌱";
+            if (ratio >= 0.9) rankTitle = "Danh hiệu: Trạng Nguyên Sử Việt 👑";
+            else if (ratio >= 0.7) rankTitle = "Danh hiệu: Bảng Nhãn Tài Ba 🎖️";
+            else if (ratio >= 0.5) rankTitle = "Danh hiệu: Thám Hoa Thông Thái 📜";
+
+            document.getElementById('res-rank-title').textContent = rankTitle;
+            document.getElementById('res-name').textContent = gameState.playerName;
+            document.getElementById('res-class').textContent = `Lớp: ${gameState.playerClass}`;
+            document.getElementById('res-score').textContent = gameState.score;
+            document.getElementById('res-time').textContent = timeStr;
+            document.getElementById('res-accuracy').textContent = `${gameState.correctCount}/${totalQ}`;
+
+            saveAndRenderLeaderboard({
+                name: gameState.playerName,
+                className: gameState.playerClass,
+                score: gameState.score,
+                seconds: gameState.secondsElapsed,
+                timeStr: timeStr
+            });
+        }
+
+        function saveAndRenderLeaderboard(newRecord) {
+            let records = [];
+            try {
+                records = JSON.parse(localStorage.getItem('lsdl_lop5_leaderboard')) || [];
+            } catch (e) {
+                records = [];
+            }
+
+            records.push(newRecord);
+            // Sắp xếp điểm cao nhất, nếu bằng điểm thì ưu tiên thời gian nhanh nhất
+            records.sort((a, b) => b.score - a.score || a.seconds - b.seconds);
+            records = records.slice(0, 10);
+
+            try {
+                localStorage.setItem('lsdl_lop5_leaderboard', JSON.stringify(records));
+            } catch (e) {}
+
+            const tbody = document.getElementById('leaderboard-body');
+            tbody.innerHTML = records.map((r, idx) => {
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+                const isCurrent = r.name === newRecord.name && r.score === newRecord.score && r.seconds === newRecord.seconds;
+                return `
+                    <tr class="${isCurrent ? 'bg-amber-100/80 text-amber-950 font-extrabold' : 'text-slate-700'}">
+                        <td class="py-2 px-3">${medal}</td>
+                        <td class="py-2 px-3">${r.name}</td>
+                        <td class="py-2 px-3 text-center"><span class="bg-slate-200 px-2 py-0.5 rounded text-xs">${r.className}</span></td>
+                        <td class="py-2 px-3 text-right text-amber-700 font-extrabold">${r.score}</td>
+                        <td class="py-2 px-3 text-right text-emerald-700">${r.timeStr}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function restartSameMode() {
+            startGame(gameState.mode);
+        }
+
+        function backToHome() {
+            playSound('click');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        // Hiệu ứng pháo hoa giấy chúc mừng
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'];
+            const pieces = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 3 + 2,
+                vx: Math.random() * 2 - 1,
+                angle: Math.random() * 360,
+                vAngle: Math.random() * 6 - 3
+            }));
+
+            let frames = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.angle += p.vAngle;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                frames++;
+                if (frames < 220) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+    </script>
+</body>
+</html>
